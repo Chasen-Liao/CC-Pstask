@@ -18,8 +18,8 @@
    - **修复 `poteto-agent` 模型字段报错**：移除了上游 Cursor 专属的 `model: claude-opus-5-5-xhigh-fast`（避免 Claude Code `Agent` 工具 schema 校验失败），由调用方按角色动态传入 `model`（`opus` / `sonnet` / `haiku` / `fable`）与 `effort`（`low` / `medium` / `high` / `xhigh`）。
    - **工具链映射**：完整适配 Claude Code 的 `Agent`、`AskUserQuestion`、`TaskCreate` / `TaskUpdate` 以及 Worktree 隔离。
    - **合入社区稳定性补丁**：`comment-sicko` 与 `no-comments` 对仓库外无法直接核实的第三方/协议约束注释保留并标记为 `REVIEW`，且单次复核拒绝不会直接中断整个执行流。
-4. **支持上游一键同步**
-   - 内置 `./scripts/sync-upstream.sh` 与 GitHub Actions 定时/手动同步工作流（`.github/workflows/sync-upstream.yml`），随时拉取 `cursor/plugins` 最新改动并自动重放精简与 CC 适配补丁。
+4. **内置项目级开发同步技能（`/sync-upstream`）**
+   - 仓库内自带开发专用技能 `.claude/skills/sync-upstream/SKILL.md` 与 `CLAUDE.md` 规范。在仓库目录下直接运行 `/sync-upstream`，Claude Code 会对比 `SYNC-LOG.md` 的基准 SHA 与上游 `cursor/plugins` 的最新改动、自动甄别新增技能是否属于工程核心、三方智能合并 CC 适配补丁、执行断链校验并同步更新到本机 `~/.claude/`。
 
 ---
 
@@ -71,17 +71,26 @@ interrogate reviewers: opus low, sonnet medium
 
 ---
 
-## 跟随上游更新
+## 跟随上游更新（开发维护）
 
-当上游 [`cursor/plugins`](https://github.com/cursor/plugins/tree/main/pstack) 更新时：
+本仓库内置了专用的项目级开发维护技能 `.claude/skills/sync-upstream/SKILL.md`（配合 `CLAUDE.md` 使用）。当上游 [`cursor/plugins`](https://github.com/cursor/plugins/tree/main/pstack) 更新时：
 
-1. **本地一键同步并更新到 `~/.claude/`**：
+1. **使用 Claude Code 智能同步（推荐）**：
+   进入 `~/Developer/github/CC-Pstask` 目录启动 Claude Code，直接输入：
+   ```text
+   /sync-upstream
+   ```
+   Claude 会自动：
+   - 对比 `SYNC-LOG.md` 中的基准 commit SHA 与上游最新 `main` 分支差异；
+   - 自动过滤非工程类技能，并对上游新增技能进行工程属性甄别；
+   - 将上游改动三方合并到本仓库的 6 个核心 CC 适配文件中（不丢上游新改动、不破坏本机 CC 适配）；
+   - 运行完整性与断链校验，更新版本号与 `SYNC-LOG.md`，并调用 `./scripts/install-local.sh` 同步到 `~/.claude/`。
+
+2. **使用脚本快速同步**：
    ```bash
    cd ~/Developer/github/CC-Pstask
    ./scripts/sync-upstream.sh --install-local
    ```
-2. **GitHub Actions 自动同步**：
-   仓库内置 `.github/workflows/sync-upstream.yml`，每周一自动检查上游更新并提交，也可在 GitHub Actions 页面手动点击 **Run workflow** 触发。
 
 ---
 
