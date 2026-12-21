@@ -1,0 +1,29 @@
+{
+  "name": "cc-pstask",
+  "owner": {
+    "name": "Chasen Liao",
+    "url": "https://github.com/Chasen-Liao"
+  },
+  "description": "Engineering-focused Claude Code port of Lauren Tan's (@poteto) pstack, with native Claude Code tool/model mappings and upstream sync.",
+  "plugins": [
+    {
+      "name": "cc-pstask",
+      "source": "./",
+      "description": "Engineering-focused, Claude Code-native port of Lauren Tan's (@poteto) pstack (52 core engineering skills, 22 playbooks, 24 principles).",
+      "version": "0.15.51",
+      "author": {
+        "name": "Chasen Liao (original pstack by Lauren Tan)"
+      },
+      "homepage": "https://github.com/Chasen-Liao/CC-Pstask",
+      "license": "MIT",
+      "keywords": [
+        "pstack",
+        "pstask",
+        "poteto-mode",
+        "claude-code",
+        "workflow",
+        "principles"
+      ]
+    }
+  ]
+}

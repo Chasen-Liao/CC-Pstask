@@ -1,0 +1,33 @@
+name: Sync Upstream pstack
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Runs every Monday at 02:00 UTC
+    - cron: '0 2 * * 1'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout CC-Pstask
+        uses: actions/checkout@v4
+
+      - name: Run upstream sync script
+        run: ./scripts/sync-upstream.sh
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ -n "$(git status --porcelain)" ]]; then
+            VERSION="$(jq -r '.version' plugin.json)"
+            git add -A
+            git commit -m "chore(sync): update upstream pstack to v${VERSION}"
+            git push
+          else
+            echo "Already up to date with upstream."
+          fi
