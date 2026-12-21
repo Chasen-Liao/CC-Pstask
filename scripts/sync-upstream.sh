@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # CC-Pstask Upstream Sync Script
-# Pulls latest pstack from cursor/plugins, retains the 52 core engineering skills,
+# Pulls latest pstack from cursor/plugins, retains the 53 core engineering skills,
 # applies Claude Code native adaptations & community patches, and optionally
 # syncs into ~/.claude/ when passed --install-local.
 
@@ -29,7 +29,7 @@ UPSTREAM_VERSION="$(jq -r '.version' "$TMP_DIR/cursor-plugins/harness/pstack/cla
 echo "    Upstream commit: $UPSTREAM_SHA ($UPSTREAM_DATE), version: $UPSTREAM_VERSION"
 
 echo "==> [2/5] Filtering to core engineering skills (excluding non-core fluff skills)..."
-EXCLUDE_REGEX="^(bro|ketchup|ketchup-video|make-bot-ui|automate-me|in-your-own-words|reframe|sharpen)$"
+EXCLUDE_REGEX="^(ketchup|ketchup-video|make-bot-ui|automate-me|in-your-own-words|reframe|sharpen)$"
 SRC_CC="$TMP_DIR/cursor-plugins/harness/pstack/claude-code"
 
 rm -rf "$REPO_ROOT/skills" "$REPO_ROOT/docs"

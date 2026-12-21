@@ -15,12 +15,12 @@
 
 ## 2. 技能裁剪规范
 
-- **保留范围（52 个工程核心技能）**：
+- **保留范围（53 个工程核心技能）**：
   - 主入口与配置：`poteto-mode`（含 22 个 Playbooks）、`setup-pstack`、`poteto-help`
   - 第一性工程原则：全部 24 个 `principle-*` 技能
-  - 核心工程与验证技能：25 个（架构、调研、多 Agent 协作、测试、代码清理、形式化验证、审计追踪）
-- **剔除列表（8 个非工程核心技能）**：
-  - `bro`, `ketchup`, `ketchup-video`, `make-bot-ui`, `automate-me`, `in-your-own-words`, `reframe`, `sharpen`
+  - 核心工程与验证技能：26 个（架构、调研、多 Agent 协作、测试、代码清理、形式化验证、审计追踪、`bro`）
+- **剔除列表（7 个非工程核心技能）**：
+  - `ketchup`, `ketchup-video`, `make-bot-ui`, `automate-me`, `in-your-own-words`, `reframe`, `sharpen`
   - 任何保留技能或 Playbook 中如果引用了上述剔除技能（如 `autopilot-full.md` 中的 `**ketchup**`），必须改写为直接的自然语言描述，严禁留存断链。
 
 ## 3. Claude Code 核心适配不变量（Invariants）

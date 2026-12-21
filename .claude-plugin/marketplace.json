@@ -9,7 +9,7 @@
     {
       "name": "cc-pstask",
       "source": "./",
-      "description": "Engineering-focused, Claude Code-native port of Lauren Tan's (@poteto) pstack (52 core engineering skills, 22 playbooks, 24 principles).",
+      "description": "Engineering-focused, Claude Code-native port of Lauren Tan's (@poteto) pstack (53 core engineering skills, 22 playbooks, 24 principles).",
       "version": "0.15.51",
       "author": {
         "name": "Chasen Liao (original pstack by Lauren Tan)"

@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cc-pstask",
   "version": "0.15.51",
-  "description": "Engineering-focused, Claude Code-native port of Lauren Tan's (@poteto) pstack. 52 rigorous engineering skills, 22 playbooks, and 24 engineering principles optimized for Claude Code.",
+  "description": "Engineering-focused, Claude Code-native port of Lauren Tan's (@poteto) pstack. 53 rigorous engineering skills, 22 playbooks, and 24 engineering principles optimized for Claude Code.",
   "author": {
     "name": "Chasen Liao (adapted from Lauren Tan's pstack)"
   },

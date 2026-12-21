@@ -7,7 +7,7 @@ CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 
 mkdir -p "$CLAUDE_DIR/skills" "$CLAUDE_DIR/agents" "$CLAUDE_DIR/docs" "$CLAUDE_DIR/rules"
 
-echo "==> Copying 52 core engineering skills to $CLAUDE_DIR/skills/..."
+echo "==> Copying 53 core engineering skills to $CLAUDE_DIR/skills/..."
 for d in "$REPO_ROOT"/skills/*; do
   name="$(basename "$d")"
   rm -rf "$CLAUDE_DIR/skills/$name"

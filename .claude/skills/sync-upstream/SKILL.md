@@ -35,7 +35,7 @@ git -C "$TMP_UP" sparse-checkout set pstack harness/pstack
 对比 `$TMP_UP/harness/pstack/claude-code/skills/` 与本仓库 `skills/` 及已剔除列表：
 
 - **默认剔除的非工程核心技能列表（Excluded List）**：
-  `bro`, `ketchup`, `ketchup-video`, `make-bot-ui`, `automate-me`, `in-your-own-words`, `reframe`, `sharpen`
+  `ketchup`, `ketchup-video`, `make-bot-ui`, `automate-me`, `in-your-own-words`, `reframe`, `sharpen`
 - 如果上游**新增了技能**：
   1. 阅读该技能的 `SKILL.md`。
   2. 判断它是否属于**硬核工程范畴**（架构设计、调试排障、代码质量、测试验证、形式化验证、并发编排、第一性工程原则）：
@@ -71,7 +71,7 @@ git -C "$TMP_UP" sparse-checkout set pstack harness/pstack
 ! grep -rn '^model: claude-' agents/
 
 # 2. 确保保留的 skills/ 中没有引用已被剔除的技能
-! grep -rnE '\*\*(ketchup|ketchup-video|make-bot-ui|automate-me|in-your-own-words|reframe|sharpen|bro)\*\*' skills/
+! grep -rnE '\*\*(ketchup|ketchup-video|make-bot-ui|automate-me|in-your-own-words|reframe|sharpen)\*\*' skills/
 ```
 
 ### 6. 更新版本号、同步日志与本机 `~/.claude/`

@@ -8,12 +8,12 @@
 
 ## 核心特性与 Claude Code 专属优化
 
-1. **纯工程核心精简（52 个核心 Skills，剔除 8 个非工程噪音）**
-   - **保留**：`poteto-mode`（含 22 个 Playbooks）、`setup-pstack`、`poteto-help`、全部 24 个 `principle-*` 工程原则、以及 25 个核心研发技能（`architect`、`how`、`why`、`teach`、`blast-radius`、`figure-it-out`、`arena`、`swarm`、`interrogate`、`tdd`、`no-comments`、`unslop`、`technical-writing`、`typescript-best-practices`、`benchmark-checklist`、`correct`、`no-prose`、`create/maintain-verification-skill`、`create/maintain-formal-verification-skill`、`statechart`、`show-me-your-work`、`recall`、`reflect`）。
-   - **剔除**：`bro`、`ketchup`、`ketchup-video`、`make-bot-ui`、`automate-me`、`in-your-own-words`、`reframe`、`sharpen`，并清理了 Playbook 中对已剔除技能的引用。
+1. **纯工程核心精简（53 个核心 Skills，剔除 7 个非工程噪音）**
+   - **保留**：`poteto-mode`（含 22 个 Playbooks）、`setup-pstack`、`poteto-help`、全部 24 个 `principle-*` 工程原则、以及 26 个核心研发与沟通技能（`architect`、`how`、`why`、`teach`、`blast-radius`、`figure-it-out`、`arena`、`swarm`、`interrogate`、`tdd`、`no-comments`、`unslop`、`technical-writing`、`typescript-best-practices`、`benchmark-checklist`、`correct`、`no-prose`、`create/maintain-verification-skill`、`create/maintain-formal-verification-skill`、`statechart`、`show-me-your-work`、`recall`、`reflect`、`bro`）。
+   - **剔除**：`ketchup`、`ketchup-video`、`make-bot-ui`、`automate-me`、`in-your-own-words`、`reframe`、`sharpen`，并清理了 Playbook 中对已剔除技能的引用。
 2. **平时零上下文开销，按需触发**
    - 不注入全局强制 `SessionStart` 钩子，简单日常任务零额外 Token 消耗。
-   - 51 个技能默认标记 `disable-model-invocation: true`，平时不占用系统提示词，仅在显式调用 `/poteto-mode` 或单项技能时按需通过 `Read` 加载。
+   - 52 个技能默认标记 `disable-model-invocation: true`，平时不占用系统提示词，仅在显式调用 `/poteto-mode` 或单项技能时按需通过 `Read` 加载。
 3. **Claude Code 原生子 Agent 与工具链适配**
    - **修复 `poteto-agent` 模型字段报错**：移除了上游 Cursor 专属的 `model: claude-opus-5-5-xhigh-fast`（避免 Claude Code `Agent` 工具 schema 校验失败），由调用方按角色动态传入 `model`（`opus` / `sonnet` / `haiku` / `fable`）与 `effort`（`low` / `medium` / `high` / `xhigh`）。
    - **工具链映射**：完整适配 Claude Code 的 `Agent`、`AskUserQuestion`、`TaskCreate` / `TaskUpdate` 以及 Worktree 隔离。
@@ -107,6 +107,7 @@ interrogate reviewers: opus low, sonnet medium
 | `/swarm <任务>` | 扇出多个并行 Worker 执行覆盖检查、验证或探索 |
 | `/blast-radius` | 分析改动在 diff 之外的潜在破坏面并运行代码验证 |
 | `/no-comments` | 清理废话注释与掩盖问题的补丁注释，将约束转化为类型或测试 |
+| `/bro` | 用直白大白话重述上一条消息，去掉行话与术语 |
 | `/setup-pstack` | 交互式调整各角色模型与推理强度预算（`small` / `medium` / `large`） |
 
 ---
