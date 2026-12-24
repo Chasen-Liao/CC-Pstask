@@ -25,7 +25,7 @@
 
 ## 3. Claude Code 核心适配不变量（Invariants）
 
-1. **`agents/poteto-agent.md`**：不设置 Cursor 专属的 `model: claude-opus-5-5-xhigh-fast` 字段，避免 Claude Code `Agent` 工具报错；模型与推理强度由父 Agent 根据 `~/.claude/rules/pstack-models.md` 动态传入。
+1. **`agents/poteto-agent.md`**：不设置 Cursor 专属的 `model: claude-opus-5-5-xhigh-fast` 字段，避免 Claude Code `Agent` 工具报错；仅使用 `opus` / `sonnet` / `haiku` 三档模型（严禁出现 `fable`），由父 Agent 根据 `~/.claude/rules/pstack-models.md` 动态传入。
 2. **`agents/comment-sicko.md` & `skills/no-comments/SKILL.md`**：保留社区 `REVIEW` 补丁，对仓库外无法核实的第三方/协议约束注释标记 `REVIEW` 而非直接删除。
-3. **`docs/harness/claude-code.md`**：适配 `Agent`、`AskUserQuestion`、`TaskCreate`/`TaskUpdate` 工具链，支持 `~/.claude/` 全局直装下的无前缀 `/poteto-mode` 与 `subagent_type: "poteto-agent"`。
-4. **`skills/setup-pstack/SKILL.md`**：直接生成无 frontmatter 的 `~/.claude/rules/pstack-models.md`，采用 `<model> <effort>` 原生格式，并感知 `~/.claude/settings.json` 中的代理模型映射。
+3. **`docs/harness/claude-code.md` & 核心技能（`poteto-mode` / `arena` / `interrogate` / `opening-a-pr`）**：适配 `Agent`、`AskUserQuestion`、`TaskCreate`/`TaskUpdate` 工具链；禁用 `git worktree` / `EnterWorktree` / `isolation: "worktree"`，分支隔离统一映射到 `/develop-in-layerfs`。
+4. **`skills/setup-pstack/SKILL.md`**：直接生成无 frontmatter 的 `~/.claude/rules/pstack-models.md`，采用 `<model> <effort>` 原生格式（仅 `opus` / `sonnet` / `haiku`），并感知 `~/.claude/settings.json` 中的代理模型映射。

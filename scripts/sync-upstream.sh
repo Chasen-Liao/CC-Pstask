@@ -51,13 +51,17 @@ if [[ -f "$REPO_ROOT/skills/poteto-mode/playbooks/autopilot-full.md" ]]; then
   perl -i -pe 's/per the \*\*ketchup\*\* skill/in plain words/g' "$REPO_ROOT/skills/poteto-mode/playbooks/autopilot-full.md"
 fi
 
-# 3b. Restore CC-Pstask optimized files (agents, claude-code adapter, setup-pstack, no-comments)
+# 3b. Restore CC-Pstask optimized files (agents, claude-code adapter, setup-pstack, no-comments, LayerFS & no-fable adaptations)
 git -C "$REPO_ROOT" checkout HEAD -- \
   agents/poteto-agent.md \
   agents/comment-sicko.md \
   docs/harness/claude-code.md \
   skills/setup-pstack/SKILL.md \
-  skills/no-comments/SKILL.md 2>/dev/null || true
+  skills/no-comments/SKILL.md \
+  skills/poteto-mode/SKILL.md \
+  skills/poteto-mode/playbooks/opening-a-pr.md \
+  skills/arena/SKILL.md \
+  skills/interrogate/SKILL.md 2>/dev/null || true
 
 echo "==> [4/5] Updating version in plugin manifests and SYNC-LOG.md..."
 for manifest in "$REPO_ROOT/plugin.json" "$REPO_ROOT/.claude-plugin/plugin.json"; do

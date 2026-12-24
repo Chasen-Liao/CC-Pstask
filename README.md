@@ -14,9 +14,9 @@
 2. **平时零上下文开销，按需触发**
    - 不注入全局强制 `SessionStart` 钩子，简单日常任务零额外 Token 消耗。
    - 52 个技能默认标记 `disable-model-invocation: true`，平时不占用系统提示词，仅在显式调用 `/poteto-mode` 或单项技能时按需通过 `Read` 加载。
-3. **Claude Code 原生子 Agent 与工具链适配**
-   - **修复 `poteto-agent` 模型字段报错**：移除了上游 Cursor 专属的 `model: claude-opus-5-5-xhigh-fast`（避免 Claude Code `Agent` 工具 schema 校验失败），由调用方按角色动态传入 `model`（`opus` / `sonnet` / `haiku` / `fable`）与 `effort`（`low` / `medium` / `high` / `xhigh`）。
-   - **工具链映射**：完整适配 Claude Code 的 `Agent`、`AskUserQuestion`、`TaskCreate` / `TaskUpdate` 以及 Worktree 隔离。
+3. **Claude Code 原生子 Agent、三层模型与 LayerFS 适配**
+   - **修复 `poteto-agent` 模型字段报错并移除 `fable`**：移除了上游 Cursor 专属的 `model: claude-opus-5-5-xhigh-fast` 与 `fable` 引用，统一收敛到 Claude Code 标准三层模型 `opus` / `sonnet` / `haiku` 与 `effort`（`low` / `medium` / `high` / `xhigh`）。
+   - **禁用 Git Worktree，全面对接 `/develop-in-layerfs`**：将所有需要分支隔离或并行候选的场景（`arena`、`interrogate`、`swarm`、`opening-a-pr`）统一映射到 LayerFS 分支与 Sandbox，不再创建本地 git worktree。
    - **合入社区稳定性补丁**：`comment-sicko` 与 `no-comments` 对仓库外无法直接核实的第三方/协议约束注释保留并标记为 `REVIEW`，且单次复核拒绝不会直接中断整个执行流。
 4. **内置项目级开发同步技能（`/sync-upstream`）**
    - 仓库内自带开发专用技能 `.claude/skills/sync-upstream/SKILL.md` 与 `CLAUDE.md` 规范。在仓库目录下直接运行 `/sync-upstream`，Claude Code 会对比 `SYNC-LOG.md` 的基准 SHA 与上游 `cursor/plugins` 的最新改动、自动甄别新增技能是否属于工程核心、三方智能合并 CC 适配补丁、执行断链校验并同步更新到本机 `~/.claude/`。

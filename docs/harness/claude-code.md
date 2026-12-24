@@ -12,7 +12,9 @@ pstack skills use Cursor names. In Claude Code, read this file once per session,
 | Run another pstack skill (`/name` or "the **name** skill") | `Read` `<pstack>/skills/<name>/SKILL.md` and follow it. Most pstack skills set `disable-model-invocation: true`, so read their `SKILL.md` directly via `Read`. When you tell the user to type it, write `/<name>` (or `/cc-pstask:<name>` if installed as a plugin). |
 | `Grep`, `Glob` | `Bash` with `rg` / `find` when the session has no `Grep` or `Glob`. |
 
-## Subagent fields
+## Subagent fields & Branch Isolation (LayerFS, NEVER Git Worktree)
+
+**CRITICAL:** Never call `EnterWorktree` or `ExitWorktree`, never pass `isolation: "worktree"` on an `Agent` call, and never run `git worktree` commands. Whenever a skill or playbook asks for a git worktree, a fresh worktree, `environment: "cloud"`, or isolated candidate/worker trees (`arena`, `interrogate`, `swarm`, `hillclimb`, `opening-a-pr`), use **`/develop-in-layerfs`** (`~/.claude/skills/develop-in-layerfs/SKILL.md` and `examples/multi-agent.md`) to isolate work on a LayerFS Branch (`layerfs branch fork --caller <caller> <project> <branch>`) and run builds/tests in a LayerFS Sandbox (`layerfs workspace mount` + `layerfs workspace exec`).
 
 | Cursor | Claude Code |
 | --- | --- |
@@ -21,9 +23,9 @@ pstack skills use Cursor names. In Claude Code, read this file once per session,
 | The `model:` line in `poteto-agent`'s file | Omitted in `agents/poteto-agent.md`. Pass `model` and `effort` on every `Agent` call that spawns `poteto-agent`, mapped with the Models table below. |
 | `readonly: true` | `subagent_type: "Explore"`. It keeps `Bash`, so the brief also says "do not edit files", and you check `git status` afterward. |
 | `readonly: false` | `general-purpose` (or `poteto-agent` for playbook steps). It keeps the session's MCP servers. |
-| `environment: "cloud"` | `isolation: "worktree"`. Name the branch or commit the worker checks out. |
+| `environment: "cloud"` or "in a fresh worktree" | **Never use `isolation: "worktree"` or `git worktree`.** Follow `/develop-in-layerfs` (`~/.claude/skills/develop-in-layerfs/SKILL.md` and `examples/multi-agent.md`): fork a LayerFS Branch (`layerfs branch fork --caller <caller> <project> <task>`) per worker/candidate. |
 | `environment: "local"` | Omit. |
-| `cloud_base_branch: <b>` | Tell the worker to check out `<b>` first. |
+| `cloud_base_branch: <b>` | Tell the worker to fork its LayerFS Branch from `<b>` (or check out `<b>` in place if not in LayerFS). |
 | `run_in_background: true` | Omit (in Claude Code subagents run in background and notify when done). |
 | `resume` | Use `SendMessage` with the agent's ID/name to continue a previously spawned agent, or spawn a new agent and paste the earlier result into its brief. |
 | `file_attachments` | List the paths in the brief. |
@@ -32,7 +34,8 @@ pstack skills use Cursor names. In Claude Code, read this file once per session,
 
 | Cursor | Claude Code |
 | --- | --- |
-| `claude-<family>-<version>-<effort>[-fast]`, such as `claude-opus-5-5-xhigh` | `model: "opus"` and `effort: "xhigh"`. `model` takes only `opus`, `sonnet`, `haiku`, `fable`. Drop `-fast`. |
+| `claude-<family>-<version>-<effort>[-fast]`, such as `claude-opus-5-5-xhigh` | `model: "opus"` and `effort: "xhigh"`. `model` takes only `opus`, `sonnet`, `haiku` (never pass `fable`). Drop `-fast`. |
+| `claude-fable-*` | Map to `model: "opus"` with the corresponding `effort`. Never pass `fable`. |
 | A `gemini-*` or other non-Claude slug | Omit `model` so the agent runs on the session model, and say so. |
 | `auto` or `inherit-parent` | Omit `model`. |
 | The `pstack-models.mdc` rule, `~/.cursor/rules/pstack-models.mdc` | `~/.claude/rules/pstack-models.md`. Claude Code loads it into every new session, so its role lines are already in context. If they are not, read the file. If the file or the role's line is missing, use the skill's default slug. |
@@ -43,8 +46,8 @@ pstack skills use Cursor names. In Claude Code, read this file once per session,
 
 Claude Code loads every `.md` file in `~/.claude/rules/` into each new session, so `setup-pstack` writes its rule to `~/.claude/rules/pstack-models.md`.
 
-- Detect. The detected models are the `model` values that the `Agent` tool schema lists (`opus`, `sonnet`, `haiku`, `fable`), each with an effort from its `effort` values (`low`, `medium`, `high`, `xhigh`, `max`). Write a real model as `<model> <effort>`, such as `opus medium`.
-- Defaults. Map each default slug with the rows above: `claude-opus-5-5-xhigh-fast` is `opus xhigh`, `claude-opus-5-5-high-fast` is `opus high`, `claude-fable-5-2-high` is `fable high`, and `gemini-4-neon-xhigh` is `inherit-parent`.
+- Detect. The detected models are `opus`, `sonnet`, `haiku` (never `fable`), each with an effort from `low`, `medium`, `high`, `xhigh`, `max`. Write a real model as `<model> <effort>`, such as `opus medium`.
+- Defaults. Map each default slug with the rows above: `claude-opus-5-5-xhigh-fast` is `opus xhigh`, `claude-opus-5-5-high-fast` is `opus high`, `claude-fable-5-2-high` is `opus high`, and `gemini-4-neon-xhigh` is `sonnet high` (or `inherit-parent`).
 - Write. Write `~/.claude/rules/pstack-models.md` with no frontmatter, then the comment lines, the `# defaults: 3` line, the `# budget` line, and one line per role. Overwrite the whole file.
 
 ## Paths
@@ -59,7 +62,8 @@ Claude Code loads every `.md` file in `~/.claude/rules/` into each new session, 
 
 ## Cursor-only features
 
-Claude Code has no Cursor Automations, Bugbot, Cursor cloud agents, or `cursor-team-kit` (`/deslop`, `control-ui`, `control-cli`). When a step needs one:
+Claude Code has no Cursor Automations, Bugbot, Cursor cloud agents, or `cursor-team-kit` (`/deslop`, `control-ui`, `control-cli`), and Git Worktrees are disabled in favor of `/develop-in-layerfs`. When a step needs one:
+- For any `worktree` / `git worktree` / `worktree-cleanup` step: use `/develop-in-layerfs` (`layerfs branch fork`, `layerfs workspace mount/exec/unmount`) instead of git worktrees.
 - For `/deslop` (from `cursor-team-kit`): reread the diff yourself and apply the `unslop` and `no-comments` rules directly, or run `/simplify`.
 - For `control-ui` / `control-cli` (from `cursor-team-kit`): use the project's verification skill or Claude Code's built-in `/run` skill.
 - For Cursor Automations, Bugbot, or Cursor cloud dashboard steps: put one line in your reply, `Skipped in Claude Code: <step>. <reason>.`, then go on to the next step. Do not stop, ask, or retry.

@@ -11,17 +11,17 @@ Write `~/.claude/rules/pstack-models.md`, which Claude Code loads into every new
 
 ## Model values in Claude Code
 
-In Claude Code, the `Agent` tool takes a family alias (`opus`, `sonnet`, `haiku`, `fable`) as `model` and a reasoning level (`low`, `medium`, `high`, `xhigh`, `max`) as `effort`. Write each real value as `<model> <effort>`, such as `opus medium` or `sonnet low`. The aliases `inherit-parent` and `auto` mean the subagent runs on the parent session's model (omit `model` on the `Agent` call).
+In Claude Code, the `Agent` tool takes a family alias (`opus`, `sonnet`, `haiku`) as `model` (never use `fable`) and a reasoning level (`low`, `medium`, `high`, `xhigh`, `max`) as `effort`. Write each real value as `<model> <effort>`, such as `opus medium`, `sonnet medium`, or `haiku low`. The aliases `inherit-parent` and `auto` mean the subagent runs on the parent session's model (omit `model` on the `Agent` call).
 
 ## Steps
 
 ### 1. Detect available models
 
-Enumerate the `model` values (`opus`, `sonnet`, `haiku`, `fable`) and `effort` values (`low`, `medium`, `high`, `xhigh`) from the `Agent` tool schema in this session. Also check `~/.claude/settings.json` if proxy model mappings are configured. The aliases `inherit-parent` and `auto` are always valid.
+Use the three Claude Code model tiers (`opus`, `sonnet`, `haiku`) and `effort` values (`low`, `medium`, `high`, `xhigh`) from the `Agent` tool schema in this session. Also check `~/.claude/settings.json` for proxy model mappings (`ANTHROPIC_DEFAULT_OPUS_MODEL`, `ANTHROPIC_DEFAULT_SONNET_MODEL`, `ANTHROPIC_DEFAULT_HAIKU_MODEL`). Never offer or write `fable`. The aliases `inherit-parent` and `auto` are always valid.
 
 ### 2. Load current state
 
-If `~/.claude/rules/pstack-models.md` already exists, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from the defaults in step 5. Drop any retired role lines not in step 5.
+If `~/.claude/rules/pstack-models.md` already exists, read it and treat its `# budget` line and its role values as the current choices. Replace any legacy `fable` entry with `opus`. Otherwise start from the defaults in step 5. Drop any retired role lines not in step 5.
 
 ### 3. Budget, map, and confirm
 
@@ -40,7 +40,7 @@ If `~/.claude/rules/pstack-models.md` already exists, read it and treat its `# b
 
 ### 4. Validate
 
-Every real value written must use a valid Claude Code `Agent` model (`opus`, `sonnet`, `haiku`, `fable`) and effort (`low`, `medium`, `high`, `xhigh`), or `inherit-parent` / `auto`.
+Every real value written must use a valid Claude Code `Agent` model (`opus`, `sonnet`, `haiku`) and effort (`low`, `medium`, `high`, `xhigh`), or `inherit-parent` / `auto`. Never write `fable`.
 
 ### 5. Write the rule
 
@@ -52,15 +52,15 @@ Write `~/.claude/rules/pstack-models.md` without frontmatter. Overwrite the whol
 # A value `<model> <effort>`, such as `opus medium`, is the Agent tool's `model` and `effort`. Pass both on every spawn.
 # defaults: 3
 # budget: small (medium)
-feature, refactoring: opus medium
+feature, refactoring: sonnet medium
 bug-fix: opus medium
 perf-issue: opus medium
 hillclimb: opus medium
 judgment and prose: opus medium
-arena runners: fable low, opus low, sonnet medium
+arena runners: opus low, sonnet medium
 arena cross-judge pool: opus low, sonnet medium
-swarm workers: sonnet low
-interrogate reviewers: fable low, opus low, sonnet medium
+swarm workers: haiku low
+interrogate reviewers: opus low, sonnet medium
 ```
 
 ### 6. Confirm

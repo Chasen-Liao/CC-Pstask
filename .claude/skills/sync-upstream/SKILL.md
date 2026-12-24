@@ -47,18 +47,19 @@ git -C "$TMP_UP" sparse-checkout set pstack harness/pstack
 1. 对于未做本地定制的常规工程技能与 `docs/guide/`，直接从 `$TMP_UP/harness/pstack/claude-code/` 同步更新。
 2. 对于以下 **6 个包含 CC-Pstask 核心适配的文件**，先查看上游在这几个文件上的 diff，将上游的逻辑更新合入，同时**严格保留以下 CC-Pstask 不变量（Invariants）**：
    - `agents/poteto-agent.md`：
-     - **严禁**在 frontmatter 中包含 `model: claude-opus-5-5-xhigh-fast` 等 Cursor slug（Claude Code `Agent` 工具仅接受 `opus`/`sonnet`/`haiku`/`fable`）。
+     - **严禁**在 frontmatter 中包含 `model: claude-opus-5-5-xhigh-fast` 等 Cursor slug（Claude Code `Agent` 工具仅使用 `opus`/`sonnet`/`haiku`，严禁出现 `fable`）。
      - 引导路径指向 `docs/harness/claude-code.md` 与 `~/.claude/skills/poteto-mode/SKILL.md`（而非 `~/.cursor/plugins/`）。
      - 使用 `Agent` 与 `general-purpose` 替代 `Task` 与 `generalPurpose`。
    - `agents/comment-sicko.md` 与 `skills/no-comments/SKILL.md`：
      - 保留对仓库外第三方依赖/平台/协议约束注释的 `REVIEW` 标记规则（无法在仓库内证伪时标记 `REVIEW` 而非直接删除）。
      - 二次复核被拒时仅回滚被拒项并继续处理已接受项，不中断整个 `/no-comments` 流程。
-   - `docs/harness/claude-code.md`：
+   - `docs/harness/claude-code.md`、`skills/poteto-mode/SKILL.md`、`skills/arena/SKILL.md`、`skills/interrogate/SKILL.md`、`skills/poteto-mode/playbooks/opening-a-pr.md`：
      - 保持 `<pstack>` 指向 `~/.claude`（直装模式）或插件目录，`Task` → `Agent`，`AskQuestion` → `AskUserQuestion`，todolist → `TaskCreate` / `TaskUpdate`。
-     - 支持无前缀 `/poteto-mode` 与 `subagent_type: "poteto-agent"` / `"comment-sicko"`。
+     - 严禁出现 `fable` 模型，仅使用 `opus` / `sonnet` / `haiku`。
+     - 严禁使用 `git worktree` / `EnterWorktree` / `isolation: "worktree"`，所有分支隔离与并行候选统一映射到 `/develop-in-layerfs`。
      - 保留 `cursor-team-kit`（`/deslop`、`control-ui`、`control-cli`）在 Claude Code 下的本地替代说明。
    - `skills/setup-pstack/SKILL.md`：
-     - 直接读写 `~/.claude/rules/pstack-models.md`（无 frontmatter），采用 Claude Code 原生 `<model> <effort>` 格式（如 `opus medium`、`sonnet low`），并支持识别 `~/.claude/settings.json` 中的代理模型映射。
+     - 直接读写 `~/.claude/rules/pstack-models.md`（无 frontmatter），采用 Claude Code 原生 `<model> <effort>` 格式（仅限 `opus` / `sonnet` / `haiku`），并支持识别 `~/.claude/settings.json` 中的代理模型映射。
    - `skills/poteto-mode/playbooks/*.md`（特别是 `autopilot-full.md`）：
      - 确保没有任何 Playbook 引用被剔除的技能（例如将 `per the **ketchup** skill` 替换为 `in plain words`）。
 
