@@ -65,7 +65,7 @@ hillclimb: opus medium
 judgment and prose: opus medium
 arena runners: opus low, sonnet medium
 arena cross-judge pool: opus low, sonnet medium
-swarm workers: sonnet low
+swarm workers: haiku low
 interrogate reviewers: opus low, sonnet medium
 ```
 
